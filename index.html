@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo · OPIc Studio 2.0</title>
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="assets/mock.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <span class="logo"><i></i><i></i><i></i><i></i><i></i></span>Echo<span class="studio"
+            >OPIc Studio 2.0</span
+          >
+        </div>
+        <div class="tools">
+          <span class="secure" data-icon="lock">내 PC에서 분석</span
+          ><button id="sources" data-icon="book">영상 분석</button
+          ><button id="history" data-icon="history">연습 기록</button
+          ><button id="help" aria-label="사용법" title="사용법" data-icon="help"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="headline">
+        <h1>영어 말하기 연습</h1>
+        <nav>
+          <button id="exam" aria-pressed="false" data-icon="mic">모의고사</button
+          ><button id="read" aria-pressed="true" data-icon="book">따라 읽기</button
+          ><button id="free" aria-pressed="false" data-icon="chat">자유 답변</button>
+        </nav>
+      </div>
+      <section id="lobby" hidden></section>
+      <section id="progressBox" hidden></section>
+      <section id="overall" hidden></section>
+      <div id="practice">
+        <div class="panels">
+          <section class="card prompt">
+            <div class="row">
+              <span class="eyebrow" id="promptType"></span>
+              <div class="actions"><button id="edit" data-icon="pen">직접 입력</button></div>
+            </div>
+            <div class="row topic">
+              <h2 id="taskTitle" hidden></h2>
+              <select id="topics" aria-label="주제 선택"></select
+              ><button id="next" data-icon="next">다음 주제</button>
+            </div>
+            <p id="script" lang="en"></p>
+            <div class="listen">
+              <button id="listen" class="tint" data-icon="volume">예시 듣기</button
+              ><select id="rate" aria-label="예시 재생 속도">
+                <option value=".7">0.7×</option>
+                <option value=".85">0.85×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.15">1.15×</option></select
+              ><span id="count"></span>
+            </div>
+          </section>
+          <section class="card booth" id="booth">
+            <div class="row">
+              <span class="booth-label"
+                ><b class="dot"></b><span id="status" role="status">녹음 대기</span></span
+              ><span id="timeLimit">최대 3분</span>
+            </div>
+            <div class="recordFace" id="recordFace">
+              <div class="timer" id="clock">00:00</div>
+              <canvas id="wave" width="940" height="136" aria-label="음성 파형"></canvas>
+            </div>
+            <div id="playback" hidden>
+              <div id="filename"></div>
+              <audio controls id="audio"></audio>
+              <div class="row">
+                <button id="slow" data-icon="play">0.8배속 듣기</button
+                ><a id="download" download="echo.wav" data-icon="down">녹음 저장</a>
+              </div>
+            </div>
+            <div id="controls">
+              <button id="record" class="primary" data-icon="mic">녹음 시작</button
+              ><button id="upload" class="outline" data-icon="upload">파일 열기</button
+              ><button id="stop" class="primary" data-icon="stop" hidden>녹음 종료</button
+              ><button id="cancel" class="outline" hidden>취소</button
+              ><button id="retry" class="primary" data-icon="again" hidden>다시 연습</button
+              ><button id="reanalyze" class="outline" data-icon="play" hidden>다시 분석</button>
+            </div>
+            <input
+              type="file"
+              id="file"
+              accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg,.aac,.mp4,.flac"
+              hidden
+            />
+            <div id="hint">녹음 파일을 여기에 끌어다 놓아도 돼요.</div>
+          </section>
+        </div>
+        <div id="alert" role="alert" hidden></div>
+        <div id="waiting" class="card" hidden>
+          <div class="row">
+            <strong id="progressText"></strong><button id="abort">분석 중지</button>
+          </div>
+          <progress id="progress" max="1"></progress>
+          <p class="sub">
+            분석하는 동안 이 창을 열어 두세요. PC 성능과 녹음 길이에 따라 몇 분 걸릴 수 있어요.
+          </p>
+        </div>
+        <section id="intro" class="card">
+          <div class="row">
+            <h2 data-icon="spark">연습 포인트</h2>
+            <button id="sample" data-icon="play">예시 녹음으로 체험</button>
+          </div>
+          <div id="points"></div>
+        </section>
+        <section id="result" hidden></section>
+      </div>
+      <footer>
+        <span>Echo는 개인 연습용 도구입니다. 오픽 공식 점수나 등급을 산출하지 않습니다.</span
+        ><a href="assets/NOTICE.txt" target="_blank">오픈소스 안내</a>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="닫기" id="close" data-icon="close"></button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="assets/coach.js"></script>
+    <script src="assets/studio2.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/mock.js"></script>
+  </body>
+</html>

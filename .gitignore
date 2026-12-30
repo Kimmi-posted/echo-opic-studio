@@ -1,0 +1,31 @@
+# Local runtimes and generated assets
+/tools/cache/
+/assets/speech.js
+/assets/dictionary.js
+/assets/NOTICE.txt
+/assets/voices.js
+/assets/story.js
+/assets/example.js
+.venv/
+__pycache__/
+node_modules/
+*.onnx
+*.bin
+*.zip
+*.tgz
+*.part
+*.wasm
+# Private files
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.ogg
+*.aac
+*.flac
+*.webm
+Echo-*.txt
+.env
+.env.*
+.DS_Store
+Thumbs.db
