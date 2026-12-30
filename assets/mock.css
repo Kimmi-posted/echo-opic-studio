@@ -1,0 +1,295 @@
+#dialog.wide {
+  width: min(920px, 94%);
+}
+.choiceGrid,
+.videoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.choice,
+.videoItem {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 29px 32px;
+}
+.choice {
+  position: relative;
+  overflow: hidden;
+}
+.choice.featured {
+  color: white;
+  background: linear-gradient(118deg, #103b36, #155345);
+  border-color: transparent;
+}
+.featured .eyebrow {
+  color: #ace9cd;
+}
+.choice h2 {
+  font-size: 29px;
+  display: block;
+  margin: 13px 0 7px;
+}
+.choice p {
+  color: var(--sub);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.featured p {
+  color: #d1e6dc;
+}
+.choice .row svg {
+  height: 26px;
+  width: 26px;
+  color: var(--green);
+}
+.featured .row svg {
+  color: var(--mint);
+}
+.choice button {
+  width: 100%;
+  border-radius: 13px;
+  font-size: 16px;
+  height: 51px;
+  gap: 13px;
+}
+.tracks,
+.rail {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tracks {
+  margin: 20px 0 28px;
+}
+.tracks span {
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--sub);
+  padding: 5px 11px;
+  border-radius: 8px;
+}
+.featured .tracks span {
+  background: #ffffff14;
+  color: #def7eb;
+}
+.examHelp {
+  font-size: 13px;
+  color: var(--sub);
+  text-align: center;
+  margin: 13px 0 23px;
+}
+.insights > .sub {
+  margin: 3px 0 15px;
+}
+.videoItem {
+  padding: 15px 18px;
+  background: #f8faf7;
+  border-radius: 14px;
+}
+.videoItem p,
+.reviewRow p,
+details p {
+  font-size: 14px;
+  color: var(--sub);
+  margin-top: 7px;
+}
+.videoItem small {
+  font-size: 12px;
+}
+.videoItem .row {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.videoGrid {
+  gap: 12px;
+}
+.sourceLink {
+  font-weight: 600;
+  color: var(--green);
+  white-space: nowrap;
+  padding: 4px 6px;
+  font-size: 13px;
+  gap: 4px;
+}
+.sourceLink svg {
+  width: 15px;
+  height: 15px;
+}
+#progressBox {
+  margin: 0 0 19px;
+  padding: 15px 25px 19px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.rail {
+  margin-top: 12px;
+}
+.rail i {
+  height: 6px;
+  flex: 1;
+  border-radius: 5px;
+  background: var(--line);
+}
+.rail i.done {
+  background: #7ad6b1;
+}
+.rail i.current {
+  background: var(--green);
+}
+.rail i.skipped {
+  background: #ecba76;
+}
+#taskTitle {
+  font-size: 22px;
+}
+.endline {
+  margin-top: 18px;
+}
+.keep,
+.breakdown {
+  margin-bottom: 19px;
+}
+.keep button {
+  white-space: nowrap;
+}
+#overall .card + .card {
+  margin-top: 18px;
+}
+.reviewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reviewRow:last-child {
+  border: none;
+}
+.reviewRow small {
+  display: block;
+}
+.reviewRow .actions {
+  flex-shrink: 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+details {
+  margin-top: 15px;
+}
+details .videoItem {
+  margin: 10px 0;
+}
+.sampleNote {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+#coach .comparison {
+  background: var(--paper);
+  padding: 12px 16px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+#overall .estimate strong {
+  font-size: 26px;
+}
+@media (max-width: 850px) {
+  .choice {
+    padding: 23px;
+  }
+  .choice h2 {
+    font-size: 24px;
+  }
+  .choice p {
+    font-size: 14px;
+  }
+  .choice br {
+    display: none;
+  }
+  .headline {
+    flex-wrap: wrap;
+  }
+  nav button {
+    min-width: 100px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 740px) {
+  .choiceGrid,
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px 2px;
+  }
+  .tools button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 7px 4px;
+  }
+  .choice h2 {
+    margin: 6px 0;
+  }
+  .choice {
+    padding: 19px;
+  }
+  .tracks {
+    margin: 12px 0 18px;
+  }
+  .tracks span {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .reviewRow,
+  .keep,
+  .endline,
+  #progressBox .row,
+  .insights > .row {
+    flex-wrap: wrap;
+  }
+  .endline .primary {
+    width: 100%;
+  }
+  #progressBox {
+    padding: 12px 15px;
+  }
+  #progressBox button {
+    font-size: 13px;
+  }
+  #progressBox .actions {
+    margin-left: auto;
+  }
+  .videoItem {
+    padding: 13px;
+  }
+  .examHelp {
+    text-align: left;
+  }
+  .insights h2 {
+    font-size: 17px;
+  }
+  .insights > .row button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .videoItem b {
+    font-size: 14px;
+  }
+  .choice .row svg {
+    width: 21px;
+    height: 21px;
+  }
+  .reviewRow .actions {
+    margin-left: auto;
+  }
+}
